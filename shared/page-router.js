@@ -97,7 +97,8 @@ function seedCurrentPageCache() {
     mainId: mainEl.id,
     mainClass: mainEl.className,
     mainHtml: mainEl.innerHTML,
-    cssHrefs
+    cssHrefs,
+    preparedEl: null
   });
 }
 
@@ -129,7 +130,8 @@ async function fetchPage(rawUrl) {
       mainId: docMain.id || '',
       mainClass: docMain.className || '',
       mainHtml: docMain.innerHTML,
-      cssHrefs
+      cssHrefs,
+      preparedEl: null
     };
     pageCache.set(key, entry);
     return entry;
@@ -204,6 +206,34 @@ function createMainElement(entry) {
   el.removeAttribute('data-mounted');
   el.querySelectorAll('[data-mounted]').forEach(node => node.removeAttribute('data-mounted'));
   return el;
+}
+
+function takePreparedMain(urlObj, entry) {
+  if (!urlObj.search && entry.preparedEl) {
+    const el = entry.preparedEl;
+    entry.preparedEl = null;
+    return { mainEl: el, alreadyMounted: true };
+  }
+  return { mainEl: createMainElement(entry), alreadyMounted: false };
+}
+
+async function prepareTabEntry(rawUrl) {
+  try {
+    const urlObj = new URL(rawUrl, window.location.href);
+    const entry = await fetchPage(urlObj.href);
+    await ensureStyles(entry.cssHrefs);
+    if (!entry.preparedEl && urlObj.pathname !== currentRoutePath) {
+      const el = createMainElement(entry);
+      await mountFeaturesForUrl(urlObj, el);
+      entry.preparedEl = el;
+    }
+  } catch {}
+}
+
+function afterTransitionRefresh(oldPath) {
+  if (TAB_ORDER.includes(normalizeFile(oldPath))) {
+    setTimeout(() => prepareTabEntry(oldPath), 120);
+  }
 }
 
 async function mountFeaturesForUrl(urlObj, scopeEl) {
@@ -305,33 +335,34 @@ export async function navigateTo(rawUrl, options = {}) {
       return;
     }
 
+    const prevPath = currentRoutePath;
     const scrollY = window.scrollY;
-    const newMain = createMainElement(entry);
+    const { mainEl: newMain, alreadyMounted } = takePreparedMain(urlObj, entry);
     newMain.classList.add('pn-slide-layer');
     newMain.style.top = `${scrollY}px`;
     newMain.style.transform = `translate3d(${dir === 'forward' ? '100%' : '-100%'}, 0, 0)`;
 
     stage.classList.add('pn-stage--sliding');
-    stage.style.minHeight = `${Math.max(oldMain.offsetHeight, scrollY + window.innerHeight)}px`;
+    stage.style.minHeight = `${Math.max(oldMain.offsetHeight, scrollY + window.innerHeight - 73)}px`;
     oldMain.style.willChange = 'transform';
     stage.appendChild(newMain);
 
-    // Populate features inside incoming main while positioned off-screen
-    await mountFeaturesForUrl(urlObj, newMain);
+    if (!alreadyMounted) {
+      await mountFeaturesForUrl(urlObj, newMain);
+    }
 
-    // Guarantee browser paints initial off-screen layer before starting CSS transition
+    void newMain.offsetWidth;
     await nextFrame();
 
     const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
-    oldMain.style.transition = `transform 260ms ${ease}, opacity 260ms ease`;
-    oldMain.style.transform = `translate3d(${dir === 'forward' ? '-24%' : '24%'}, 0, 0)`;
-    oldMain.style.opacity = '0.6';
-    newMain.style.transition = `transform 260ms ${ease}`;
+    oldMain.style.transition = `transform 250ms ${ease}`;
+    oldMain.style.transform = `translate3d(${dir === 'forward' ? '-100%' : '100%'}, 0, 0)`;
+    newMain.style.transition = `transform 250ms ${ease}`;
     newMain.style.transform = 'translate3d(0, 0, 0)';
 
     commitLocation(urlObj, entry.title, pushState);
 
-    await waitTransitionEnd(newMain, 340);
+    await waitTransitionEnd(newMain, 310);
 
     oldMain.remove();
     newMain.classList.remove('pn-slide-layer');
@@ -342,6 +373,7 @@ export async function navigateTo(rawUrl, options = {}) {
     stage.style.minHeight = '';
 
     finishScroll(urlObj);
+    afterTransitionRefresh(prevPath);
   } catch (err) {
     console.warn('Router navigation fallback:', err);
     window.location.assign(urlObj.href);
@@ -352,24 +384,23 @@ export async function navigateTo(rawUrl, options = {}) {
 
 function prefetchTabs() {
   const run = () => {
-    TAB_ORDER.forEach((_, idx) => {
-      const u = getTabUrl(idx);
-      const absPath = new URL(u, window.location.href).pathname;
-      if (!pageCache.has(absPath)) {
-        fetchPage(u).then(entry => ensureStyles(entry.cssHrefs)).catch(() => {});
-      }
+    // Warm the tab feature chunks in module cache, then pre-build live tab DOM nodes
+    Promise.all([
+      import('../features/catalog/catalog.js').catch(() => {}),
+      import('../features/news/home-news.js').catch(() => {}),
+      import('../features/news/news.js').catch(() => {}),
+      import('../features/contact/contact-form.js').catch(() => {})
+    ]).then(() => {
+      TAB_ORDER.forEach((_, idx) => {
+        prepareTabEntry(getTabUrl(idx));
+      });
     });
-    // Warm the tab feature chunks in module cache for live swipe preview
-    import('../features/catalog/catalog.js').catch(() => {});
-    import('../features/news/home-news.js').catch(() => {});
-    import('../features/news/news.js').catch(() => {});
-    import('../features/contact/contact-form.js').catch(() => {});
   };
 
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(run, { timeout: 600 });
   } else {
-    setTimeout(run, 300);
+    setTimeout(run, 250);
   }
 }
 
@@ -395,8 +426,17 @@ function initLiveTabSwipe() {
   let previewReady = false;
   let previewRequested = false;
 
-  const cleanupSwipeDom = () => {
-    if (previewMain && previewMain.isConnected) previewMain.remove();
+  const cleanupSwipeDom = (reclaimPreview = false) => {
+    if (previewMain && previewMain.isConnected) {
+      previewMain.remove();
+      if (reclaimPreview && previewEntry && previewUrlObj && !previewUrlObj.search && !previewEntry.preparedEl) {
+        previewMain.classList.remove('pn-slide-layer');
+        previewMain.style.top = '';
+        previewMain.style.transition = '';
+        previewMain.style.transform = '';
+        previewEntry.preparedEl = previewMain;
+      }
+    }
     if (currentMain) {
       currentMain.style.transition = '';
       currentMain.style.transform = '';
@@ -422,20 +462,22 @@ function initLiveTabSwipe() {
   const mountPreviewNode = (entry, urlObj, dirStep) => {
     previewEntry = entry;
     previewUrlObj = urlObj;
-    previewMain = createMainElement(entry);
+    const { mainEl, alreadyMounted } = takePreparedMain(urlObj, entry);
+    previewMain = mainEl;
     previewMain.classList.add('pn-slide-layer');
     previewMain.style.top = `${swipeScrollY}px`;
     previewMain.style.transition = 'none';
     previewMain.style.transform = `translate3d(${(dirStep > 0 ? vw : -vw) + effectiveDx}px, 0, 0)`;
 
     stage.classList.add('pn-stage--sliding');
-    stage.style.minHeight = `${Math.max(currentMain.offsetHeight, swipeScrollY + window.innerHeight)}px`;
+    stage.style.minHeight = `${Math.max(currentMain.offsetHeight, swipeScrollY + window.innerHeight - 73)}px`;
     currentMain.style.willChange = 'transform';
     stage.appendChild(previewMain);
     previewReady = true;
 
-    // Mount preview content (SWR sessionStorage -> instant render on same frame)
-    mountFeaturesForUrl(urlObj, previewMain);
+    if (!alreadyMounted) {
+      mountFeaturesForUrl(urlObj, previewMain);
+    }
   };
 
   const attachPreviewSync = (dirStep) => {
@@ -584,6 +626,7 @@ function initLiveTabSwipe() {
 
     if (shouldCommit && previewReady && previewMain && previewEntry && previewUrlObj) {
       isTransitioning = true;
+      const prevPath = currentRoutePath;
       currentMain.style.transition = `transform 230ms ${ease}`;
       currentMain.style.transform = `translate3d(${previewDir > 0 ? -vw : vw}px, 0, 0)`;
       previewMain.style.transition = `transform 230ms ${ease}`;
@@ -602,6 +645,7 @@ function initLiveTabSwipe() {
       stage.style.minHeight = '';
 
       finishScroll(previewUrlObj);
+      afterTransitionRefresh(prevPath);
 
       previewMain = null;
       currentMain = null;
@@ -610,7 +654,7 @@ function initLiveTabSwipe() {
     }
 
     if (shouldCommit && !previewReady) {
-      cleanupSwipeDom();
+      cleanupSwipeDom(false);
       navigateTo(getTabUrl(previewIdx), { dir: previewDir > 0 ? 'forward' : 'back' });
       return;
     }
@@ -628,7 +672,7 @@ function initLiveTabSwipe() {
     }
 
     await waitTransitionEnd(currentMain, 260);
-    cleanupSwipeDom();
+    cleanupSwipeDom(true);
     isTransitioning = false;
   };
 
