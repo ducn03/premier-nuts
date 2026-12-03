@@ -140,11 +140,20 @@ function resolveActiveNavKey(pathname = window.location.pathname) {
   return file;
 }
 
+function collectMatchingElements(rootEl, selector) {
+  const list = Array.from(rootEl.querySelectorAll(selector));
+  if (typeof rootEl.matches === 'function' && rootEl.matches(selector)) {
+    list.unshift(rootEl);
+  }
+  return list;
+}
+
 function normalizeChromeUrls(containers) {
   const baseHref = window.location.href;
+  const hrefSelector = 'a[href], link[rel="icon"][href], link[rel="apple-touch-icon"][href], link[rel="manifest"][href], link[rel="stylesheet"][href]';
   containers.forEach(rootEl => {
     if (!rootEl) return;
-    rootEl.querySelectorAll('a[href], link[rel="icon"][href], link[rel="apple-touch-icon"][href], link[rel="manifest"][href], link[rel="stylesheet"][href]').forEach(el => {
+    collectMatchingElements(rootEl, hrefSelector).forEach(el => {
       const raw = el.getAttribute('href');
       if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('javascript:')) return;
       try {
@@ -154,18 +163,24 @@ function normalizeChromeUrls(containers) {
         }
       } catch {}
     });
-    rootEl.querySelectorAll('img[src], source[src]').forEach(el => {
+    collectMatchingElements(rootEl, 'img[src], source[src]').forEach(el => {
       const raw = el.getAttribute('src');
       if (!raw || raw.startsWith('data:')) return;
       try {
-        el.setAttribute('src', new URL(raw, baseHref).pathname);
+        const u = new URL(raw, baseHref);
+        if (u.origin === window.location.origin) {
+          el.setAttribute('src', u.pathname);
+        }
       } catch {}
     });
-    rootEl.querySelectorAll('source[srcset]').forEach(el => {
+    collectMatchingElements(rootEl, 'source[srcset]').forEach(el => {
       const raw = el.getAttribute('srcset');
       if (!raw || raw.startsWith('data:')) return;
       try {
-        el.setAttribute('srcset', new URL(raw, baseHref).pathname);
+        const u = new URL(raw, baseHref);
+        if (u.origin === window.location.origin) {
+          el.setAttribute('srcset', u.pathname);
+        }
       } catch {}
     });
   });

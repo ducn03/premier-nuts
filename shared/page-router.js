@@ -58,21 +58,29 @@ function resolveDocUrls(rootEl, baseHref) {
     if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('javascript:')) return;
     try {
       const u = new URL(raw, baseHref);
-      a.setAttribute('href', u.pathname + u.search + u.hash);
+      if (u.origin === window.location.origin) {
+        a.setAttribute('href', u.pathname + u.search + u.hash);
+      }
     } catch {}
   });
   rootEl.querySelectorAll('img[src], source[src]').forEach(el => {
     const raw = el.getAttribute('src');
     if (!raw || raw.startsWith('data:')) return;
     try {
-      el.setAttribute('src', new URL(raw, baseHref).pathname);
+      const u = new URL(raw, baseHref);
+      if (u.origin === window.location.origin) {
+        el.setAttribute('src', u.pathname);
+      }
     } catch {}
   });
   rootEl.querySelectorAll('source[srcset]').forEach(el => {
     const raw = el.getAttribute('srcset');
     if (!raw || raw.startsWith('data:')) return;
     try {
-      el.setAttribute('srcset', new URL(raw, baseHref).pathname);
+      const u = new URL(raw, baseHref);
+      if (u.origin === window.location.origin) {
+        el.setAttribute('srcset', u.pathname);
+      }
     } catch {}
   });
 }
@@ -82,6 +90,8 @@ function seedCurrentPageCache() {
   if (pageCache.has(curPath)) return;
   const mainEl = document.querySelector('main');
   if (!mainEl) return;
+
+  resolveDocUrls(mainEl, window.location.href);
 
   const cssHrefs = [];
   document.head.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
