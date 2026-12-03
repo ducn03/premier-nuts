@@ -1,56 +1,108 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>html,body{background:#FFFBF4}#app-splash{display:none}html.pn-launching #app-splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FFFBF4}</style>
+<script>(function(){try{if(!sessionStorage.getItem('pn_launched')&&(window.matchMedia('(display-mode:standalone),(max-width:839px)').matches||navigator.standalone)){window.__pnSplashStart=Date.now();document.documentElement.classList.add('pn-launching');setTimeout(function(){var s=document.getElementById('app-splash');if(s&&!s.classList.contains('is-exiting')){try{sessionStorage.setItem('pn_launched','1');}catch(e){}s.classList.add('is-exiting');setTimeout(function(){document.documentElement.classList.remove('pn-launching');s.remove();},300);}},1200);}}catch(e){}})();</script>
   <title>Hỗ trợ &amp; chính sách | Premier Nuts</title>
+  <meta name="description" content="Hướng dẫn đặt hàng trong 3 bước, câu hỏi thường gặp về hạt chia, chính sách đổi trả và form tư vấn trực tiếp từ Premier Nuts.">
+  <link rel="canonical" href="https://premiernuts.vn/pages/support.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://premiernuts.vn/pages/support.html">
+  <meta property="og:title" content="Hỗ trợ & Chính sách | Premier Nuts">
+  <meta property="og:description" content="Giải đáp thắc mắc cách dùng hạt, quy trình đặt hàng không cần tài khoản và form liên hệ tư vấn.">
+  <meta property="og:image" content="https://premiernuts.vn/assets/images/app-icon-512.png">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../shared/styles.css">
   <link rel="stylesheet" href="../shared/support.css">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Premier Nuts">
-<meta name="theme-color" content="#FFFBF4">
-<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
-
-<link rel="preload" as="image" href="../assets/images/premier-nuts-logo-2.png" fetchpriority="high">
-<link rel="icon" href="../assets/images/app-icon-192.png" type="image/png">
-
-<link rel="manifest" href="../manifest.json">
+  <link rel="modulepreload" href="../shared/site-shell.js">
+<link rel="modulepreload" href="../shared/page-router.js">
+  <link rel="modulepreload" href="../shared/utils.js">
+  <link rel="modulepreload" href="../shared/visuals.js">
+  <link rel="modulepreload" href="../features/cart/cart.js">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Premier Nuts">
+  <meta name="theme-color" content="#FFFBF4">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/images/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../assets/images/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../assets/images/splash/splash-750x1334.png">
+  <link rel="preload" as="image" href="../assets/images/premier-nuts-logo-2.webp" type="image/webp" fetchpriority="high">
+  <link rel="icon" href="../assets/images/app-icon-192.png" type="image/png">
+  <link rel="manifest" href="../manifest.json">
 </head>
-
 <body>
-<!-- Full-Page App Loading Screen -->
-<div id="page-loader" aria-hidden="true">
-  <div class="loader-box">
-    <div class="loader-logo-wrap">
-      <img src="../assets/images/premier-nuts-logo-2.png" alt="Premier Nuts" class="loader-logo" width="150" height="72">
-    </div>
-    <div class="loader-bar-track">
-      <div class="loader-bar-fill" id="loader-bar-fill"></div>
-    </div>
-    <div class="loader-pct" id="loader-pct">0%</div>
-    <p class="loader-text">Hạt sạch • Năng lượng lành</p>
-  </div>
+<div id="app-splash" aria-hidden="true">
+  <picture>
+    <source srcset="../assets/images/premier-nuts-logo-2.webp" type="image/webp">
+    <img class="splash-logo" src="../assets/images/premier-nuts-logo-2.png" alt="Premier Nuts" width="168" height="81">
+  </picture>
+  <span class="splash-tagline">Hạt cho người trẻ hiện đại</span>
+  <div class="splash-bar"></div>
 </div>
-  <div id="site-header"></div>
+  <div id="site-header"><header class="site">
+  <div class="header-row">
+    <a href="../index.html" class="brand" aria-label="Premier Nuts — Trang chủ">
+      <picture>
+        <source srcset="../assets/images/premier-nuts-logo-2.webp" type="image/webp">
+        <img src="../assets/images/premier-nuts-logo-2.png" alt="Premier Nuts" width="92" height="44" fetchpriority="high" decoding="async">
+      </picture>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="../index.html" data-page="index.html">Trang chủ</a>
+      <a href="../pages/about-us.html" data-page="about-us.html">Về chúng tôi</a>
+      <a href="../pages/news.html" data-page="news.html">Bản tin</a>
+      <a href="../pages/support.html" class="active" data-page="support.html" aria-current="page">Hỗ trợ</a>
+      <a href="../pages/products.html" class="products-link" data-page="products.html">Sản phẩm</a>
+    </nav>
+    <div class="search-box" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input
+        type="search"
+        placeholder="Tìm hạt chia, sản phẩm..."
+        aria-label="Tìm kiếm sản phẩm"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="search-suggestions-list"
+      >
+      <div class="search-suggestions" id="search-suggestions-list" role="listbox" hidden></div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="mobile-search-btn" aria-label="Mở thanh tìm kiếm" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a href="../pages/checkout.html" class="cart-icon-btn" aria-label="Giỏ hàng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="cart-badge" hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header></div>
 
   <main class="support-page">
     <section class="support-hero">
       <div>
         <span class="detail-kicker">HỖ TRỢ &amp; CHÍNH SÁCH</span>
         <h1>Cần biết gì trước khi chọn hạt?</h1>
-        <p>Những thông tin cần thiết về cách đặt hàng, câu hỏi thường gặp và các chính sách của Premier Nuts được gom
-          lại ở đây để bạn dễ tìm hơn.</p>
+        <p>Những thông tin cần thiết về cách đặt hàng, câu hỏi thường gặp và các chính sách của Premier Nuts được gom lại ở đây để bạn dễ tìm hơn.</p>
       </div>
       <aside class="support-hero-note">
-        <strong>Không cần tài khoản hay giỏ hàng.</strong>
-        Chọn sản phẩm, để lại thông tin và đội ngũ Premier Nuts sẽ nhắn lại để xác nhận đơn, hướng dẫn thanh toán.
+        <strong>Không cần tạo tài khoản.</strong>
+        Thêm sản phẩm vào giỏ, điền thông tin liên hệ trong 30 giây và đội ngũ Premier Nuts sẽ nhắn lại xác nhận đơn cùng hướng dẫn thanh toán.
       </aside>
     </section>
 
@@ -58,20 +110,20 @@
       <div class="support-section-head">
         <span class="detail-kicker">QUY TRÌNH MUA HÀNG</span>
         <h2>Đặt hàng đơn giản trong 3 bước.</h2>
-        <p>Website giúp bạn tìm hiểu sản phẩm; việc xác nhận đơn được thực hiện qua đội ngũ Premier Nuts.</p>
+        <p>Website giúp bạn tìm hiểu sản phẩm và lên giỏ hàng; việc xác nhận đơn được thực hiện trực tiếp qua đội ngũ Premier Nuts.</p>
       </div>
       <div class="support-steps">
         <article class="support-step"><b>01 / CHỌN</b>
           <h3>Chọn sản phẩm bạn thích</h3>
-          <p>Xem danh sách sản phẩm, đọc cách dùng và chọn món phù hợp với thói quen của bạn.</p>
+          <p>Xem danh sách sản phẩm, đọc cách dùng và thêm món phù hợp vào giỏ hàng của bạn.</p>
         </article>
         <article class="support-step"><b>02 / GỬI</b>
           <h3>Để lại vài dòng thông tin</h3>
-          <p>Điền tên, số điện thoại và sản phẩm bạn quan tâm trong form đặt hàng.</p>
+          <p>Kiểm tra lại giỏ hàng rồi điền tên, số điện thoại và địa chỉ nhận hàng tại trang Đặt hàng.</p>
         </article>
         <article class="support-step"><b>03 / XÁC NHẬN</b>
           <h3>Nhận tin nhắn từ đội ngũ</h3>
-          <p>Premier Nuts liên hệ lại để xác nhận đơn và hướng dẫn thanh toán cụ thể.</p>
+          <p>Premier Nuts liên hệ lại để xác nhận đơn, báo phí ship và hướng dẫn thanh toán cụ thể.</p>
         </article>
       </div>
     </section>
@@ -84,28 +136,23 @@
       <div class="support-faq">
         <details open>
           <summary>Hạt chia dùng sao cho đúng và ngon miệng?</summary>
-          <p>Bạn có thể ngâm hạt trước khi dùng rồi thêm vào nước, sữa chua, smoothie hoặc salad. Hãy bắt đầu với lượng
-            vừa phải và đọc hướng dẫn trên bao bì sản phẩm.</p>
+          <p>Bạn có thể ngâm hạt trước khi dùng rồi thêm vào nước, sữa chua, smoothie hoặc salad. Hãy bắt đầu với lượng vừa phải và đọc hướng dẫn trên bao bì sản phẩm.</p>
         </details>
         <details>
           <summary>Bảo quản hạt chia thế nào để dùng được lâu?</summary>
-          <p>Đậy kín sau mỗi lần sử dụng, để nơi khô mát và tránh ánh nắng trực tiếp. Với từng sản phẩm, hãy ưu tiên
-            thông tin bảo quản được ghi trên bao bì.</p>
+          <p>Đậy kín sau mỗi lần sử dụng, để nơi khô mát và tránh ánh nắng trực tiếp. Với từng sản phẩm, hãy ưu tiên thông tin bảo quản được ghi trên bao bì.</p>
         </details>
         <details>
           <summary>Mỗi ngày ăn bao nhiêu hạt chia là vừa đủ?</summary>
-          <p>Nhu cầu có thể khác nhau tùy khẩu phần và cơ địa. Bạn nên bắt đầu từ lượng nhỏ, dùng đủ nước và tham khảo
-            chuyên gia nếu đang có yêu cầu dinh dưỡng đặc biệt.</p>
+          <p>Nhu cầu có thể khác nhau tùy khẩu phần và cơ địa. Bạn nên bắt đầu từ lượng nhỏ (khoảng 1 muỗng canh ~15g), dùng đủ nước và tham khảo chuyên gia nếu đang có yêu cầu dinh dưỡng đặc biệt.</p>
         </details>
         <details>
           <summary>Đang ăn kiêng hoặc eat clean thì dùng Premier Nuts được không?</summary>
-          <p>Premier Nuts có nhiều sản phẩm và cách dùng khác nhau. Hãy xem kỹ thành phần, thông tin sản phẩm và chọn
-            loại phù hợp với mục tiêu ăn uống của bạn.</p>
+          <p>Premier Nuts có thông tin thành phần và giá trị dinh dưỡng rõ ràng để bạn cân nhắc. Hãy xem kỹ bảng dinh dưỡng ở trang chi tiết và chọn khẩu phần phù hợp với mục tiêu của bạn.</p>
         </details>
         <details>
           <summary>Cách đặt hàng như thế nào?</summary>
-          <p>Chọn sản phẩm, điền form đặt hàng với tên, số điện thoại và sản phẩm quan tâm. Đội ngũ Premier Nuts sẽ liên
-            hệ để xác nhận đơn và hướng dẫn thanh toán.</p>
+          <p>Thêm sản phẩm vào giỏ, bấm vào biểu tượng Giỏ hàng rồi điền tên, số điện thoại và địa chỉ. Đội ngũ Premier Nuts sẽ liên hệ để xác nhận đơn và hướng dẫn thanh toán.</p>
         </details>
       </div>
     </section>
@@ -114,23 +161,20 @@
       <div class="support-section-head">
         <span class="detail-kicker">CÁC MỤC CHÍNH SÁCH</span>
         <h2>Thông tin rõ ràng, lựa chọn thoải mái hơn.</h2>
-        <p>Nội dung chi tiết sẽ được cập nhật theo chính sách vận hành chính thức của thương hiệu.</p>
+        <p>Nội dung chi tiết sẽ tiếp tục được bổ sung theo chính sách vận hành chính thức của thương hiệu.</p>
       </div>
       <div class="support-policy-grid">
         <article class="support-policy">
           <h3>Chính sách đổi trả</h3>
-          <p><strong>Đang cập nhật.</strong> Điều kiện, thời gian và quy trình đổi trả sẽ được công bố khi chính sách
-            chính thức được xác nhận.</p>
+          <p><strong>Đang cập nhật.</strong> Điều kiện, thời gian và quy trình đổi trả sẽ được công bố khi chính sách chính thức được xác nhận.</p>
         </article>
         <article class="support-policy">
           <h3>Chính sách vận chuyển</h3>
-          <p><strong>Đang cập nhật.</strong> Khu vực giao hàng, thời gian dự kiến và phí vận chuyển sẽ được bổ sung theo
-            từng kênh đặt hàng.</p>
+          <p><strong>Đang cập nhật.</strong> Khu vực giao hàng, thời gian dự kiến và phí vận chuyển được đội ngũ báo rõ khi xác nhận đơn hàng.</p>
         </article>
         <article class="support-policy">
           <h3>Chính sách bảo mật</h3>
-          <p><strong>Đang cập nhật.</strong> Thông tin khách hàng chỉ được sử dụng cho việc tư vấn, xác nhận và hỗ trợ
-            đơn hàng theo quy định áp dụng.</p>
+          <p><strong>Đang cập nhật.</strong> Thông tin khách hàng chỉ được sử dụng cho việc tư vấn, xác nhận và hỗ trợ đơn hàng theo quy định áp dụng.</p>
         </article>
       </div>
     </section>
@@ -140,19 +184,21 @@
         <div class="support-contact-mark">PN</div>
         <span class="detail-kicker">LIÊN HỆ PREMIER NUTS</span>
         <h2>Cần tư vấn thêm?</h2>
-        <p>Để lại thông tin và nội dung bạn cần hỗ trợ. Đội ngũ Premier Nuts sẽ liên hệ lại để tư vấn sản phẩm hoặc xác
-          nhận đơn.</p>
-        <div class="support-contact-points"><span>✓ Tư vấn sản phẩm</span><span>✓ Hỗ trợ đặt hàng</span><span>✓ Tư vấn
-            số lượng lớn</span></div>
-      </div>
-      <form class="support-form" id="contact-test-form"
-        action="https://docs.google.com/forms/d/e/1FAIpQLSd05NUZbZYOuK_61OckjbI09UC1w62K1JeIvrqtLnpAMiOadA/formResponse"
-        method="post" target="google-form-submit-frame" accept-charset="UTF-8">
-        <div class="support-form-row">
-          <label>Họ và tên *<input name="entry.889146620" type="text" placeholder="Nguyễn Văn A" required></label>
-          <label>Số điện thoại *<input name="entry.269090822" type="tel" placeholder="090 000 0000" required></label>
+        <p>Để lại thông tin và nội dung bạn cần hỗ trợ. Đội ngũ Premier Nuts sẽ liên hệ lại để tư vấn sản phẩm, hợp tác hoặc xác nhận đơn.</p>
+        <div class="support-contact-points">
+          <span>✓ Tư vấn sản phẩm &amp; khẩu phần</span>
+          <span>✓ Hỗ trợ đơn hàng nhanh</span>
+          <span>✓ Tư vấn số lượng lớn &amp; hợp tác</span>
         </div>
-        <label>Email<input name="entry.1547133991" type="email" placeholder="ban@example.com"></label>
+      </div>
+      <form class="support-form" id="contact-form"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSd05NUZbZYOuK_61OckjbI09UC1w62K1JeIvrqtLnpAMiOadA/formResponse"
+        method="post" target="google-form-submit-frame" accept-charset="UTF-8" novalidate>
+        <div class="support-form-row">
+          <label>Họ và tên *<input name="entry.889146620" type="text" placeholder="Nguyễn Văn A" required autocomplete="name"></label>
+          <label>Số điện thoại *<input name="entry.269090822" type="tel" placeholder="090 000 0000" required autocomplete="tel"></label>
+        </div>
+        <label>Email<input name="entry.1547133991" type="email" placeholder="ban@example.com" autocomplete="email"></label>
         <label>Bạn quan tâm đến
           <select name="entry.1076797503">
             <option value="">Chọn một nội dung</option>
@@ -161,23 +207,48 @@
             <option>Tư vấn sản phẩm</option>
             <option>Đặt số lượng lớn</option>
             <option>Hỗ trợ đơn hàng</option>
+            <option>Hợp tác / Tuyển dụng</option>
           </select>
         </label>
-        <label>Nội dung cần hỗ trợ *<textarea name="entry.441289307" placeholder="Bạn muốn Premier Nuts hỗ trợ điều gì?"
-            required></textarea></label>
+        <label>Nội dung cần hỗ trợ *<textarea name="entry.441289307" placeholder="Bạn muốn Premier Nuts hỗ trợ điều gì?" required></textarea></label>
         <button class="cta-btn" type="submit">Gửi yêu cầu tư vấn</button>
-        <p id="contact-test-status" class="support-form-status" role="status" aria-live="polite"></p>
+        <p id="contact-status" class="support-form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
 
-  <iframe class="support-form-frame" name="google-form-submit-frame" title="Google Form submission"
-    aria-hidden="true"></iframe>
+  <iframe class="support-form-frame" name="google-form-submit-frame" title="Google Form submission" aria-hidden="true"></iframe>
 
   <div id="site-footer"></div>
-  <div id="site-bottom-nav"></div>
-  <script src="../shared/site-shell.js" defer></script>
-  <script src="../features/contact/contact-form-test.js" defer></script>
+  <a href="../pages/checkout.html" class="cart-fab" aria-label="Giỏ hàng" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <span class="cart-badge" hidden>0</span>
+</a>
+<div id="site-bottom-nav"><nav class="bottom-nav" aria-label="Menu di động">
+  <span class="bn-indicator" aria-hidden="true" style="transform:translate3d(400%,0,0)"></span>
+  <a href="../index.html" class="bn-item" data-page="index.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11 12 4l8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Trang chủ
+  </a>
+  <a href="../pages/about-us.html" class="bn-item" data-page="about-us.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Về chúng tôi
+  </a>
+  <a href="../pages/products.html" class="bn-item" data-page="products.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+    Sản phẩm
+  </a>
+  <a href="../pages/news.html" class="bn-item" data-page="news.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Bản tin
+  </a>
+  <a href="../pages/support.html" class="bn-item active" data-page="support.html" aria-current="page">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 4.2 1.8c-1.1.8-1.7 1.2-1.7 2.7M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Hỗ trợ
+  </a>
+</nav></div>
+<script>(function(){try{var c=JSON.parse(localStorage.getItem('pn_cart')||'{}'),n=0;for(var k in c)n+=Number(c[k])||0;if(n>0){document.querySelectorAll('.cart-badge').forEach(function(b){b.textContent=n;b.hidden=false;});var f=document.querySelector('.cart-fab');if(f)f.hidden=false;}}catch(e){}})();</script>
+  <script src="../shared/site-shell.js" type="module"></script>
+  <script src="../features/contact/contact-form.js" type="module"></script>
 </body>
-
 </html>

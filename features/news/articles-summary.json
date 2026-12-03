@@ -1,0 +1,103 @@
+[
+  {
+    "id": "hat-chia-la-gi",
+    "category": "Kiến thức dinh dưỡng",
+    "categoryKey": "nutrition",
+    "date": "12.09.2026",
+    "readTime": "4 phút đọc",
+    "title": "Hạt chia là gì mà ai cũng gọi là siêu thực phẩm?",
+    "excerpt": "Tìm hiểu những điều cơ bản về hạt chia, cách dùng và lý do nó dễ trở thành một phần nhỏ trong bữa ăn hằng ngày.",
+    "tone": "green",
+    "featured": true
+  },
+  {
+    "id": "an-hat-chia-moi-ngay",
+    "category": "Kiến thức dinh dưỡng",
+    "categoryKey": "nutrition",
+    "date": "09.09.2026",
+    "readTime": "5 phút đọc",
+    "title": "Ăn hạt chia mỗi ngày, có thật sự tốt như lời đồn?",
+    "excerpt": "Một cách nhìn cân bằng hơn về việc thêm hạt chia vào khẩu phần, không biến ăn uống lành mạnh thành áp lực.",
+    "tone": "cream"
+  },
+  {
+    "id": "chia-e-lanh",
+    "category": "Kiến thức dinh dưỡng",
+    "categoryKey": "nutrition",
+    "date": "05.09.2026",
+    "readTime": "4 phút đọc",
+    "title": "Hạt chia, hạt é, hạt lanh: đừng nhầm lẫn nữa",
+    "excerpt": "Ba loại hạt quen thuộc có gì khác nhau và nên chọn loại nào cho thói quen ăn uống của bạn?",
+    "tone": "orange"
+  },
+  {
+    "id": "nam-cach-an-hat-chia",
+    "category": "Công thức & cách dùng",
+    "categoryKey": "recipe",
+    "date": "01.09.2026",
+    "readTime": "3 phút đọc",
+    "title": "5 cách ăn hạt chia tiện lợi cho ngày bận rộn",
+    "excerpt": "Từ cốc nước quen thuộc đến sữa chua và smoothie, vài cách đơn giản để hạt chia đi cùng lịch trình của bạn.",
+    "tone": "orange"
+  },
+  {
+    "id": "sua-chua-hat-chia",
+    "category": "Công thức & cách dùng",
+    "categoryKey": "recipe",
+    "date": "28.08.2026",
+    "readTime": "3 phút đọc",
+    "title": "Sữa chua hạt chia cho một buổi sáng thật nhanh",
+    "excerpt": "Một công thức không cần nấu nướng cầu kỳ, phù hợp với những buổi sáng chuông báo thức đã reo quá nhiều lần.",
+    "tone": "green"
+  },
+  {
+    "id": "ngam-hat-chia",
+    "category": "Công thức & cách dùng",
+    "categoryKey": "recipe",
+    "date": "24.08.2026",
+    "readTime": "4 phút đọc",
+    "title": "Ngâm hạt chia bao lâu là vừa?",
+    "excerpt": "Gợi ý thời gian ngâm và cách chuẩn bị để hạt dễ dùng hơn trong các món ăn hằng ngày.",
+    "tone": "cream"
+  },
+  {
+    "id": "healthy-khong-cuc-doan",
+    "category": "Lối sống",
+    "categoryKey": "lifestyle",
+    "date": "19.08.2026",
+    "readTime": "5 phút đọc",
+    "title": "Sống healthy không cần cực đoan bắt đầu từ đâu?",
+    "excerpt": "Bắt đầu bằng một thay đổi đủ nhỏ để duy trì, thay vì một danh sách dài khiến bạn nhanh chóng bỏ cuộc.",
+    "tone": "green"
+  },
+  {
+    "id": "cham-minh-ngay-ban",
+    "category": "Lối sống",
+    "categoryKey": "lifestyle",
+    "date": "14.08.2026",
+    "readTime": "4 phút đọc",
+    "title": "Bận đến mấy cũng có cách chăm bản thân",
+    "excerpt": "Một vài khoảng dừng ngắn để ăn uống tử tế hơn mà không cần đảo lộn cả ngày làm việc.",
+    "tone": "orange"
+  },
+  {
+    "id": "premier-nuts-ra-mat",
+    "category": "Tin thương hiệu",
+    "categoryKey": "brand",
+    "date": "08.08.2026",
+    "readTime": "2 phút đọc",
+    "title": "Premier Nuts và hành trình bắt đầu từ một thìa hạt",
+    "excerpt": "Câu chuyện phía sau một thương hiệu muốn làm cho lối sống khỏe trở nên nhẹ nhàng hơn với người trẻ.",
+    "tone": "cream"
+  },
+  {
+    "id": "uu-dai-thang-nay",
+    "category": "Khuyến mãi",
+    "categoryKey": "promotion",
+    "date": "01.08.2026",
+    "readTime": "2 phút đọc",
+    "title": "Ưu đãi tháng này: chọn hạt cho những ngày bận rộn",
+    "excerpt": "Các chương trình ưu đãi đang được cập nhật. Liên hệ Premier Nuts để biết sản phẩm và thời gian áp dụng.",
+    "tone": "orange"
+  }
+]

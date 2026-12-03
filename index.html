@@ -3,39 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>html,body{background:#FFFBF4}#app-splash{display:none}html.pn-launching #app-splash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FFFBF4}</style>
+<script>(function(){try{if(!sessionStorage.getItem('pn_launched')&&(window.matchMedia('(display-mode:standalone),(max-width:839px)').matches||navigator.standalone)){window.__pnSplashStart=Date.now();document.documentElement.classList.add('pn-launching');setTimeout(function(){var s=document.getElementById('app-splash');if(s&&!s.classList.contains('is-exiting')){try{sessionStorage.setItem('pn_launched','1');}catch(e){}s.classList.add('is-exiting');setTimeout(function(){document.documentElement.classList.remove('pn-launching');s.remove();},300);}},1200);}}catch(e){}})();</script>
 <title>Premier Nuts — Hạt cho người trẻ hiện đại</title>
+<meta name="description" content="Premier Nuts mang đến hạt dinh dưỡng sạch, rõ nguồn gốc và dễ kết hợp vào bữa ăn mỗi ngày. Đặt hàng nhanh trong 30 giây, không cần tạo tài khoản.">
+<link rel="canonical" href="https://premiernuts.vn/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://premiernuts.vn/">
+<meta property="og:title" content="Premier Nuts — Hạt cho người trẻ hiện đại">
+<meta property="og:description" content="Không cần đổi cả nhịp sống để sống khỏe. Chỉ cần một thìa hạt mỗi ngày để bắt đầu tử tế hơn với bản thân.">
+<meta property="og:image" content="https://premiernuts.vn/assets/images/app-icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/styles.css">
+<link rel="modulepreload" href="shared/site-shell.js">
+<link rel="modulepreload" href="shared/page-router.js">
+<link rel="modulepreload" href="shared/utils.js">
+<link rel="modulepreload" href="shared/visuals.js">
+<link rel="modulepreload" href="features/cart/cart.js">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Premier Nuts">
 <meta name="theme-color" content="#FFFBF4">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-
-<link rel="preload" as="image" href="assets/images/premier-nuts-logo-2.png" fetchpriority="high">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/images/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/images/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/images/splash/splash-750x1334.png">
+<link rel="preload" as="image" href="assets/images/premier-nuts-logo-2.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="assets/images/app-icon-192.png" type="image/png">
-
 <link rel="manifest" href="manifest.json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Premier Nuts",
+  "url": "https://premiernuts.vn/",
+  "logo": "https://premiernuts.vn/assets/images/app-icon-512.png",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+84949382374",
+    "contactType": "customer service",
+    "email": "premiernutshcm@gmail.com"
+  }
+}
+</script>
 </head>
 <body>
-<!-- Full-Page App Loading Screen -->
-<div id="page-loader" aria-hidden="true">
-  <div class="loader-box">
-    <div class="loader-logo-wrap">
-      <img src="assets/images/premier-nuts-logo-2.png" alt="Premier Nuts" class="loader-logo" width="150" height="72">
-    </div>
-    <div class="loader-bar-track">
-      <div class="loader-bar-fill" id="loader-bar-fill"></div>
-    </div>
-    <div class="loader-pct" id="loader-pct">0%</div>
-    <p class="loader-text">Hạt sạch • Năng lượng lành</p>
-  </div>
+<div id="app-splash" aria-hidden="true">
+  <picture>
+    <source srcset="assets/images/premier-nuts-logo-2.webp" type="image/webp">
+    <img class="splash-logo" src="assets/images/premier-nuts-logo-2.png" alt="Premier Nuts" width="168" height="81">
+  </picture>
+  <span class="splash-tagline">Hạt cho người trẻ hiện đại</span>
+  <div class="splash-bar"></div>
 </div>
 
-<div id="site-header"></div>
+<div id="site-header"><header class="site">
+  <div class="header-row">
+    <a href="index.html" class="brand" aria-label="Premier Nuts — Trang chủ">
+      <picture>
+        <source srcset="assets/images/premier-nuts-logo-2.webp" type="image/webp">
+        <img src="assets/images/premier-nuts-logo-2.png" alt="Premier Nuts" width="92" height="44" fetchpriority="high" decoding="async">
+      </picture>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="index.html" class="active" data-page="index.html" aria-current="page">Trang chủ</a>
+      <a href="pages/about-us.html" data-page="about-us.html">Về chúng tôi</a>
+      <a href="pages/news.html" data-page="news.html">Bản tin</a>
+      <a href="pages/support.html" data-page="support.html">Hỗ trợ</a>
+      <a href="pages/products.html" class="products-link" data-page="products.html">Sản phẩm</a>
+    </nav>
+    <div class="search-box" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input
+        type="search"
+        placeholder="Tìm hạt chia, sản phẩm..."
+        aria-label="Tìm kiếm sản phẩm"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="search-suggestions-list"
+      >
+      <div class="search-suggestions" id="search-suggestions-list" role="listbox" hidden></div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="mobile-search-btn" aria-label="Mở thanh tìm kiếm" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a href="pages/checkout.html" class="cart-icon-btn" aria-label="Giỏ hàng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="cart-badge" hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header></div>
 
 <main>
   <!-- ================= HERO ================= -->
@@ -43,12 +114,12 @@
     <div class="hero-card">
       <div class="hero-text">
         <div class="hero-badge"><span class="leaf">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 19c7-1 12-6 14-14-8 1-13 6-14 14Z" fill="#fff"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19c7-1 12-6 14-14-8 1-13 6-14 14Z" fill="#fff"/></svg>
           </span>Ăn lành theo cách của bạn</div>
         <h1>Hạt cho người trẻ hiện đại</h1>
         <p>Không cần đổi cả nhịp sống để sống khỏe. Đôi khi, chỉ cần một thìa hạt mỗi ngày là đủ để bắt đầu.</p>
         <div class="hero-ctas">
-          <a href="pages/support.html" class="cta-btn light hero-btn-desktop">Bắt đầu ngay hôm nay</a>
+          <a href="pages/products.html" class="cta-btn light hero-btn-desktop">Xem sản phẩm ngay</a>
           <a href="pages/products.html" class="cta-btn light hero-btn-mobile">Xem sản phẩm →</a>
           <a href="#vi-sao" class="cta-btn outline">Vì sao chọn Premier Nuts?</a>
         </div>
@@ -58,7 +129,7 @@
           <div><b>Thật rõ</b><span>biết mình đang ăn gì</span></div>
         </div>
       </div>
-      <div class="hero-art">
+      <div class="hero-art" aria-hidden="true">
         <svg width="320" height="260" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="180" cy="235" rx="130" ry="16" fill="rgba(0,0,0,0.18)"/>
           <path d="M60 150c0-45 45-70 100-70s100 25 100 70v45c0 8-7 15-15 15H75c-8 0-15-7-15-15v-45Z" fill="#FFFDF8"/>
@@ -77,27 +148,31 @@
       </div>
     </div>
 
-    <!-- Mobile Quick Categories (E-Commerce Storefront) -->
-    <nav class="hero-quick-cats" aria-label="Lối tắt trang và dịch vụ">
-      <a href="index.html" class="hqc-item">
-        <span class="hqc-icon" style="background:#FFF3E0;color:#F0821E">🏠</span>
-        <span>Trang chủ</span>
+    <!-- Mobile Quick Shopping Shortcuts (clean line-art SVG icons) -->
+    <nav class="hero-quick-cats" aria-label="Lối tắt khám phá nhanh">
+      <a href="pages/product-detail.html?id=hat-chia-premier-nuts" class="hqc-item">
+        <span class="hqc-icon" style="background:#EBF5DF;color:#4F7A26">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V10"/><path d="M12 10c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/></svg>
+        </span>
+        <span>Hạt chia</span>
       </a>
-      <a href="pages/about-us.html" class="hqc-item">
-        <span class="hqc-icon" style="background:#FDEED9;color:#C98A4B">🍃</span>
-        <span>Về chúng tôi</span>
+      <a href="pages/news.html?category=recipe" class="hqc-item">
+        <span class="hqc-icon" style="background:#FFF3E0;color:#D96A0F">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M15 4l-3 8"/><path d="M9 6l.5 2"/></svg>
+        </span>
+        <span>Cách dùng</span>
       </a>
-      <a href="pages/products.html" class="hqc-item">
-        <span class="hqc-icon" style="background:#EBF5DF;color:#4F7A26">🛍️</span>
-        <span>Sản phẩm</span>
+      <a href="#quy-trinh" class="hqc-item">
+        <span class="hqc-icon" style="background:#FDEED9;color:#B76926">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <span>Đặt 30 giây</span>
       </a>
-      <a href="pages/news.html" class="hqc-item">
-        <span class="hqc-icon" style="background:#FFF9E6;color:#D9A24B">📖</span>
-        <span>Bản tin</span>
-      </a>
-      <a href="pages/support.html" class="hqc-item">
-        <span class="hqc-icon" style="background:#F3E8FF;color:#7C3AED">💬</span>
-        <span>Hỗ trợ</span>
+      <a href="pages/support.html#lien-he" class="hqc-item">
+        <span class="hqc-icon" style="background:#F3E8FF;color:#6D28D9">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span>Tư vấn nhanh</span>
       </a>
     </nav>
   </section>
@@ -154,13 +229,13 @@
     <div class="sec-head">
       <div>
         <h2>Muốn có Premier Nuts trong bếp?</h2>
-        <p>Không cần tài khoản, không cần giỏ hàng rắc rối</p>
+        <p>Không cần tạo tài khoản — thêm vào giỏ và gửi đơn chỉ trong 30 giây</p>
       </div>
     </div>
     <div class="process-grid">
-      <div class="process-step"><b>01</b><h3>Chọn sản phẩm</h3><p>Xem các loại hạt và chọn món phù hợp với thói quen của bạn.</p></div>
-      <div class="process-step"><b>02</b><h3>Để lại thông tin</h3><p>Điền tên, số điện thoại và sản phẩm bạn đang quan tâm trong form.</p></div>
-      <div class="process-step"><b>03</b><h3>Đội ngũ xác nhận</h3><p>Premier Nuts nhắn lại để xác nhận đơn và hướng dẫn thanh toán.</p></div>
+      <div class="process-step"><b>01</b><h3>Chọn sản phẩm</h3><p>Xem thông tin dinh dưỡng, xuất xứ và chọn loại hạt phù hợp với thói quen của bạn.</p></div>
+      <div class="process-step"><b>02</b><h3>Thêm vào giỏ &amp; gửi thông tin</h3><p>Chọn số lượng rồi điền tên, số điện thoại và địa chỉ nhận hàng tại trang xác nhận.</p></div>
+      <div class="process-step"><b>03</b><h3>Đội ngũ xác nhận</h3><p>Premier Nuts nhắn lại để xác nhận đơn, báo phí giao hàng và hướng dẫn thanh toán.</p></div>
     </div>
     <a href="pages/products.html" class="cta-btn">Bắt đầu đặt hàng</a>
   </section>
@@ -174,42 +249,42 @@
       </div>
       <a href="pages/news.html" class="see-all">Xem tất cả →</a>
     </div>
-    <div class="news-grid" id="home-news-grid">
-      <!-- Rendered dynamically -->
-    </div>
+    <div class="news-grid" id="home-news-grid" aria-live="polite"></div>
   </section>
-
 </main>
 
 <div id="site-footer"></div>
-<div id="site-bottom-nav"></div>
+<a href="pages/checkout.html" class="cart-fab" aria-label="Giỏ hàng" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <span class="cart-badge" hidden>0</span>
+</a>
+<div id="site-bottom-nav"><nav class="bottom-nav" aria-label="Menu di động">
+  <span class="bn-indicator" aria-hidden="true" style="transform:translate3d(0%,0,0)"></span>
+  <a href="index.html" class="bn-item active" data-page="index.html" aria-current="page">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11 12 4l8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Trang chủ
+  </a>
+  <a href="pages/about-us.html" class="bn-item" data-page="about-us.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Về chúng tôi
+  </a>
+  <a href="pages/products.html" class="bn-item" data-page="products.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+    Sản phẩm
+  </a>
+  <a href="pages/news.html" class="bn-item" data-page="news.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Bản tin
+  </a>
+  <a href="pages/support.html" class="bn-item" data-page="support.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 4.2 1.8c-1.1.8-1.7 1.2-1.7 2.7M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Hỗ trợ
+  </a>
+</nav></div>
+<script>(function(){try{var c=JSON.parse(localStorage.getItem('pn_cart')||'{}'),n=0;for(var k in c)n+=Number(c[k])||0;if(n>0){document.querySelectorAll('.cart-badge').forEach(function(b){b.textContent=n;b.hidden=false;});var f=document.querySelector('.cart-fab');if(f)f.hidden=false;}}catch(e){}})();</script>
 
-<script src="shared/site-shell.js" defer></script>
-<script src="features/catalog/catalog.js" type="module" defer></script>
-<script>
-  document.addEventListener('DOMContentLoaded', async () => {
-    try {
-      const res = await fetch('features/news/articles.json');
-      const articles = await res.json();
-      const top3 = articles.slice(0, 3);
-      const grid = document.getElementById('home-news-grid');
-      
-      const escapeHtml = (val) => String(val).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' }[c]));
-
-      if (grid) {
-        grid.innerHTML = top3.map(a => `
-          <article class="news-card">
-            <span>${escapeHtml(a.category.toUpperCase())}</span>
-            <h3>${escapeHtml(a.title)}</h3>
-            <p>${escapeHtml(a.excerpt)}</p>
-            <a href="pages/news-detail.html?id=${encodeURIComponent(a.id)}">Đọc tiếp →</a>
-          </article>
-        `).join('');
-      }
-    } catch (e) {
-      console.error('Failed to load home news', e);
-    }
-  });
-</script>
+<script src="shared/site-shell.js" type="module"></script>
+<script src="features/catalog/catalog.js" type="module"></script>
+<script src="features/news/home-news.js" type="module"></script>
 </body>
 </html>

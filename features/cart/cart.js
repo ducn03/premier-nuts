@@ -1,31 +1,32 @@
 /**
  * cart.js — Quản lý giỏ hàng
- * Chỉ lưu { productId: quantity } vào localStorage.
+ * Lưu { cartKey: quantity } vào localStorage (cartKey = productId hoặc productId::variantId).
  * Giá luôn lấy từ products.json — không bao giờ từ DOM hay localStorage.
  */
 
+import { fetchProducts, parsePrice } from '../../shared/utils.js';
+
 const CART_KEY = 'pn_cart';
-const PRODUCTS_PATH = (() => {
-  const isNested = window.location.pathname.split('/').includes('pages');
-  return isNested ? '../features/catalog/products.json' : 'features/catalog/products.json';
-})();
+const LEGACY_PRODUCT_ID_ALIAS = {
+  'hat-chia-uc-nguyen-chat': 'hat-chia-premier-nuts'
+};
 
-let _productsCache = null;
-
-async function loadProducts() {
-  if (_productsCache) return _productsCache;
-  const res = await fetch(PRODUCTS_PATH);
-  _productsCache = await res.json();
-  return _productsCache;
+export function getCartKey(productId, variantId = '') {
+  return variantId ? `${productId}::${variantId}` : productId;
 }
 
-function parsePrice(str) {
-  return parseInt(str.replace(/[^\d]/g, ''), 10) || 0;
+export function parseCartKey(cartKey) {
+  const [rawId, variantId = ''] = String(cartKey).split('::');
+  const productId = LEGACY_PRODUCT_ID_ALIAS[rawId] || rawId;
+  return { productId, variantId };
 }
 
 function getCart() {
-  try { return JSON.parse(localStorage.getItem(CART_KEY)) || {}; }
-  catch { return {}; }
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY)) || {};
+  } catch {
+    return {};
+  }
 }
 
 function saveCart(cart) {
@@ -33,22 +34,26 @@ function saveCart(cart) {
   window.dispatchEvent(new CustomEvent('cart-updated', { detail: cart }));
 }
 
-export function addToCart(productId, qty = 1) {
+export function addToCart(productId, qty = 1, variantId = '') {
   const cart = getCart();
-  cart[productId] = (cart[productId] || 0) + qty;
+  const key = getCartKey(productId, variantId);
+  cart[key] = (cart[key] || 0) + qty;
   saveCart(cart);
 }
 
-export function removeFromCart(productId) {
+export function removeFromCart(cartKey) {
   const cart = getCart();
-  delete cart[productId];
+  delete cart[cartKey];
   saveCart(cart);
 }
 
-export function updateQty(productId, qty) {
+export function updateQty(cartKey, qty) {
   const cart = getCart();
-  if (qty <= 0) { delete cart[productId]; }
-  else { cart[productId] = qty; }
+  if (qty <= 0) {
+    delete cart[cartKey];
+  } else {
+    cart[cartKey] = qty;
+  }
   saveCart(cart);
 }
 
@@ -58,18 +63,37 @@ export function clearCart() {
 }
 
 export function getCartCount() {
-  return Object.values(getCart()).reduce((a, b) => a + b, 0);
+  return Object.values(getCart()).reduce((a, b) => a + (Number(b) || 0), 0);
 }
 
-/** Trả về mảng { product, qty, lineTotal } với giá từ JSON */
+export function getCartDistinctCount() {
+  return Object.values(getCart()).filter(qty => Number(qty) > 0).length;
+}
+
+/** Trả về mảng { cartKey, product, variant, qty, unitPrice, lineTotal } với giá từ JSON */
 export async function getCartItems() {
   const cart = getCart();
-  const products = await loadProducts();
-  return Object.entries(cart).map(([id, qty]) => {
-    const product = products.find(p => p.id === id || (id === 'hat-chia-uc-nguyen-chat' && p.id === 'hat-chia-premier-nuts'));
-    if (!product) return null;
-    const unitPrice = parsePrice(product.price);
-    return { product, qty, unitPrice, lineTotal: unitPrice * qty };
+  const products = await fetchProducts();
+  return Object.entries(cart).map(([cartKey, qty]) => {
+    const { productId, variantId } = parseCartKey(cartKey);
+    const product = products.find(p => p.id === productId);
+    if (!product || qty <= 0) return null;
+
+    const variants = Array.isArray(product.variants) ? product.variants : [];
+    const variant = variantId
+      ? variants.find(v => v.id === variantId) || variants[0] || null
+      : (variants[0] || null);
+
+    const priceSource = variant ? variant.price : product.price;
+    const unitPrice = typeof priceSource === 'number' ? priceSource : parsePrice(priceSource);
+    return {
+      cartKey,
+      product,
+      variant,
+      qty: Number(qty),
+      unitPrice,
+      lineTotal: unitPrice * Number(qty)
+    };
   }).filter(Boolean);
 }
 
