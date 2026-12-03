@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pn-v11';
+const CACHE_NAME = 'pn-v12';
 
 const CORE_ASSETS = [
   '/',
