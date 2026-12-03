@@ -309,6 +309,14 @@ function finishScroll(urlObj) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+function createSlideLayer(mainEl, scrollY) {
+  const layer = document.createElement('div');
+  layer.className = 'pn-slide-layer';
+  layer.style.top = `${scrollY}px`;
+  layer.appendChild(mainEl);
+  return layer;
+}
+
 export async function navigateTo(rawUrl, options = {}) {
   const urlObj = new URL(rawUrl, window.location.href);
   if (urlObj.origin !== window.location.origin) {
@@ -339,7 +347,7 @@ export async function navigateTo(rawUrl, options = {}) {
     await ensureStyles(entry.cssHrefs);
 
     const stage = ensureStage();
-    const oldMain = stage?.querySelector('main');
+    const oldMain = stage?.querySelector(':scope > main');
     if (!stage || !oldMain) {
       window.location.assign(urlObj.href);
       return;
@@ -347,38 +355,36 @@ export async function navigateTo(rawUrl, options = {}) {
 
     const prevPath = currentRoutePath;
     const scrollY = window.scrollY;
+    const vw = stage.clientWidth || window.innerWidth;
     const { mainEl: newMain, alreadyMounted } = takePreparedMain(urlObj, entry);
-    newMain.classList.add('pn-slide-layer');
-    newMain.style.top = `${scrollY}px`;
-    newMain.style.transform = `translate3d(${dir === 'forward' ? '100%' : '-100%'}, 0, 0)`;
+    const newLayer = createSlideLayer(newMain, scrollY);
+    newLayer.style.transform = `translate3d(${dir === 'forward' ? vw : -vw}px, 0, 0)`;
 
     stage.classList.add('pn-stage--sliding');
     stage.style.minHeight = `${Math.max(oldMain.offsetHeight, scrollY + window.innerHeight - 73)}px`;
     oldMain.style.willChange = 'transform';
-    stage.appendChild(newMain);
+    stage.appendChild(newLayer);
 
     if (!alreadyMounted) {
       await mountFeaturesForUrl(urlObj, newMain);
     }
 
-    void newMain.offsetWidth;
+    void newLayer.offsetWidth;
     await nextFrame();
 
     const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
     oldMain.style.transition = `transform 250ms ${ease}`;
-    oldMain.style.transform = `translate3d(${dir === 'forward' ? '-100%' : '100%'}, 0, 0)`;
-    newMain.style.transition = `transform 250ms ${ease}`;
-    newMain.style.transform = 'translate3d(0, 0, 0)';
+    oldMain.style.transform = `translate3d(${dir === 'forward' ? -vw : vw}px, 0, 0)`;
+    newLayer.style.transition = `transform 250ms ${ease}`;
+    newLayer.style.transform = 'translate3d(0, 0, 0)';
 
     commitLocation(urlObj, entry.title, pushState);
 
-    await waitTransitionEnd(newMain, 310);
+    await waitTransitionEnd(newLayer, 310);
 
+    stage.insertBefore(newMain, oldMain);
     oldMain.remove();
-    newMain.classList.remove('pn-slide-layer');
-    newMain.style.top = '';
-    newMain.style.transition = '';
-    newMain.style.transform = '';
+    newLayer.remove();
     stage.classList.remove('pn-stage--sliding');
     stage.style.minHeight = '';
 
@@ -428,6 +434,7 @@ function initLiveTabSwipe() {
 
   let stage = null;
   let currentMain = null;
+  let previewLayer = null;
   let previewMain = null;
   let previewEntry = null;
   let previewUrlObj = null;
@@ -437,15 +444,12 @@ function initLiveTabSwipe() {
   let previewRequested = false;
 
   const cleanupSwipeDom = (reclaimPreview = false) => {
-    if (previewMain && previewMain.isConnected) {
+    if (previewMain && reclaimPreview && previewEntry && previewUrlObj && !previewUrlObj.search && !previewEntry.preparedEl) {
       previewMain.remove();
-      if (reclaimPreview && previewEntry && previewUrlObj && !previewUrlObj.search && !previewEntry.preparedEl) {
-        previewMain.classList.remove('pn-slide-layer');
-        previewMain.style.top = '';
-        previewMain.style.transition = '';
-        previewMain.style.transform = '';
-        previewEntry.preparedEl = previewMain;
-      }
+      previewEntry.preparedEl = previewMain;
+    }
+    if (previewLayer && previewLayer.isConnected) {
+      previewLayer.remove();
     }
     if (currentMain) {
       currentMain.style.transition = '';
@@ -462,6 +466,7 @@ function initLiveTabSwipe() {
       if (currentIdx >= 0) indicator.style.transform = `translate3d(${currentIdx * 100}%, 0, 0)`;
     }
     activePointerId = null;
+    previewLayer = null;
     previewMain = null;
     previewEntry = null;
     previewUrlObj = null;
@@ -474,15 +479,14 @@ function initLiveTabSwipe() {
     previewUrlObj = urlObj;
     const { mainEl, alreadyMounted } = takePreparedMain(urlObj, entry);
     previewMain = mainEl;
-    previewMain.classList.add('pn-slide-layer');
-    previewMain.style.top = `${swipeScrollY}px`;
-    previewMain.style.transition = 'none';
-    previewMain.style.transform = `translate3d(${(dirStep > 0 ? vw : -vw) + effectiveDx}px, 0, 0)`;
+    previewLayer = createSlideLayer(previewMain, swipeScrollY);
+    previewLayer.style.transition = 'none';
+    previewLayer.style.transform = `translate3d(${(dirStep > 0 ? vw : -vw) + effectiveDx}px, 0, 0)`;
 
     stage.classList.add('pn-stage--sliding');
     stage.style.minHeight = `${Math.max(currentMain.offsetHeight, swipeScrollY + window.innerHeight - 73)}px`;
     currentMain.style.willChange = 'transform';
-    stage.appendChild(previewMain);
+    stage.appendChild(previewLayer);
     previewReady = true;
 
     if (!alreadyMounted) {
@@ -537,14 +541,14 @@ function initLiveTabSwipe() {
     }
 
     stage = ensureStage();
-    currentMain = stage?.querySelector('main');
+    currentMain = stage?.querySelector(':scope > main');
     if (!stage || !currentMain) {
       locked = 'v';
       return;
     }
 
     activePointerId = e.pointerId;
-    vw = window.innerWidth || 390;
+    vw = stage.clientWidth || window.innerWidth || 390;
     startX = e.clientX;
     startY = e.clientY;
     lockStartX = e.clientX;
@@ -552,6 +556,7 @@ function initLiveTabSwipe() {
     startTime = Date.now();
     effectiveDx = 0;
     locked = null;
+    previewLayer = null;
     previewMain = null;
     previewEntry = null;
     previewUrlObj = null;
@@ -600,9 +605,9 @@ function initLiveTabSwipe() {
     currentMain.style.transition = 'none';
     currentMain.style.transform = `translate3d(${effectiveDx}px, 0, 0)`;
 
-    if (previewReady && previewMain) {
-      previewMain.style.transition = 'none';
-      previewMain.style.transform = `translate3d(${(previewDir > 0 ? vw : -vw) + effectiveDx}px, 0, 0)`;
+    if (previewReady && previewLayer) {
+      previewLayer.style.transition = 'none';
+      previewLayer.style.transform = `translate3d(${(previewDir > 0 ? vw : -vw) + effectiveDx}px, 0, 0)`;
     }
 
     if (hasTarget) {
@@ -634,29 +639,28 @@ function initLiveTabSwipe() {
     const indicator = document.querySelector('.bn-indicator');
     if (indicator) indicator.style.transition = '';
 
-    if (shouldCommit && previewReady && previewMain && previewEntry && previewUrlObj) {
+    if (shouldCommit && previewReady && previewLayer && previewMain && previewEntry && previewUrlObj) {
       isTransitioning = true;
       const prevPath = currentRoutePath;
       currentMain.style.transition = `transform 230ms ${ease}`;
       currentMain.style.transform = `translate3d(${previewDir > 0 ? -vw : vw}px, 0, 0)`;
-      previewMain.style.transition = `transform 230ms ${ease}`;
-      previewMain.style.transform = 'translate3d(0, 0, 0)';
+      previewLayer.style.transition = `transform 230ms ${ease}`;
+      previewLayer.style.transform = 'translate3d(0, 0, 0)';
 
       commitLocation(previewUrlObj, previewEntry.title, true);
 
-      await waitTransitionEnd(previewMain, 300);
+      await waitTransitionEnd(previewLayer, 300);
 
+      stage.insertBefore(previewMain, currentMain);
       currentMain.remove();
-      previewMain.classList.remove('pn-slide-layer');
-      previewMain.style.top = '';
-      previewMain.style.transition = '';
-      previewMain.style.transform = '';
+      previewLayer.remove();
       stage.classList.remove('pn-stage--sliding');
       stage.style.minHeight = '';
 
       finishScroll(previewUrlObj);
       afterTransitionRefresh(prevPath);
 
+      previewLayer = null;
       previewMain = null;
       currentMain = null;
       isTransitioning = false;
@@ -673,9 +677,9 @@ function initLiveTabSwipe() {
     isTransitioning = true;
     currentMain.style.transition = `transform 210ms ${ease}`;
     currentMain.style.transform = 'translate3d(0, 0, 0)';
-    if (previewReady && previewMain) {
-      previewMain.style.transition = `transform 210ms ${ease}`;
-      previewMain.style.transform = `translate3d(${previewDir > 0 ? vw : -vw}px, 0, 0)`;
+    if (previewReady && previewLayer) {
+      previewLayer.style.transition = `transform 210ms ${ease}`;
+      previewLayer.style.transform = `translate3d(${previewDir > 0 ? vw : -vw}px, 0, 0)`;
     }
     if (indicator && currentIdx >= 0) {
       indicator.style.transform = `translate3d(${currentIdx * 100}%, 0, 0)`;

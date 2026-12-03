@@ -19,12 +19,13 @@
 /* ---------- page slide stage ---------- */
 .pn-stage{
   position:relative; width:100%;
+  display:flow-root;
   min-height:calc(100dvh - 73px);
   overflow-x:clip; touch-action:pan-y;
 }
 .pn-stage--sliding{overflow:hidden;}
 .pn-slide-layer{
-  position:absolute; top:0; left:0; width:100%;
+  position:absolute; top:0; left:0; right:0; width:100%;
   min-height:calc(100dvh - 73px);
   z-index:2;
   background:var(--cream);
@@ -33,7 +34,7 @@
   backface-visibility:hidden;
   pointer-events:none;
 }
-.pn-slide-layer > section:nth-child(n+3){
+.pn-slide-layer main > section:nth-child(n+3){
   content-visibility:auto;
   contain-intrinsic-size:auto 320px;
 }
